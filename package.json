@@ -61,10 +61,10 @@
     "prepublishOnly": "npm run typecheck && npm test"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
-    "fast-check": "4.10.2",
+    "@types/node": "26.6.12",
+    "fast-check": "5.0.1",
     "stagecheck": "0.1.4",
-    "typescript": "7.0.2",
-    "vitest": "5.0.3"
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
   }
 }

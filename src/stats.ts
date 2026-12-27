@@ -82,6 +82,8 @@ export class Tally {
   private readonly bots = new Map<string, number>();
   private readonly hints = new Map<string, HintCount>();
   private readonly periods = new Map<string, Period>();
+  private firstTime = Infinity;
+  private lastTime = -Infinity;
   private first: string | undefined;
   private last: string | undefined;
 
@@ -117,8 +119,15 @@ export class Tally {
       this.bots.set(name, (this.bots.get(name) ?? 0) + 1);
     }
     if (date) {
-      if (this.first === undefined || date < this.first) this.first = date;
-      if (this.last === undefined || date > this.last) this.last = date;
+      const time = Date.parse(date);
+      if (time < this.firstTime) {
+        this.firstTime = time;
+        this.first = date;
+      }
+      if (time > this.lastTime) {
+        this.lastTime = time;
+        this.last = date;
+      }
       if (this.unit) {
         const key = periodOf(date, this.unit);
         let p = this.periods.get(key);

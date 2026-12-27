@@ -67,6 +67,24 @@ describe('Tally', () => {
     expect(s.last).toBe('2026-09-06T10:00:00Z');
   });
 
+  it('orders commit timestamps by instant and displays the UTC date range', () => {
+    const first = '2026-08-02T00:15:00+09:00'; // 15:15 UTC on August 1
+    const last = '2026-08-01T10:30:00-07:00'; // 17:30 UTC on August 1
+    const result = classifyCommit({ message: 'one' });
+    for (const dates of [[first, last], [last, first]]) {
+      const tally = new Tally();
+      for (const date of dates) tally.add(result, date);
+      const summary = tally.summary();
+      expect(summary.first).toBe(first);
+      expect(summary.last).toBe(last);
+      for (const render of [renderText, renderMarkdown]) {
+        const report = render(summary, { title: 'demo' });
+        expect(report).toContain('2026-08-01');
+        expect(report).not.toContain('2026-08-02');
+      }
+    }
+  });
+
   it('renders text and Markdown', () => {
     const text = renderText(s, { title: 'demo' });
     expect(text).toContain('whowrote · demo · 7 commits · 2026-07-01 → 2026-09-06');

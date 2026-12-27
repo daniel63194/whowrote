@@ -51,8 +51,8 @@ const painter = (color: boolean): Paint => (code, s) => (color ? `\u001b[${code}
 
 function dateRange(s: Summary): string {
   if (!s.first || !s.last) return '';
-  const a = s.first.slice(0, 10);
-  const b = s.last.slice(0, 10);
+  const a = new Date(s.first).toISOString().slice(0, 10);
+  const b = new Date(s.last).toISOString().slice(0, 10);
   return a === b ? a : `${a} → ${b}`;
 }
 

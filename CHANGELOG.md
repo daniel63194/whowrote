@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## Unreleased
 
+- History reports compare commit timestamps across time zones correctly and display the date range in UTC, as period breakdowns do.
+
 ## 0.2.1
 
 - Published by the release workflow with npm provenance (trusted publishing), so npm shows where and how it was built. 0.1.0 and 0.2.0 were staged from a computer and have none. No code changes.
